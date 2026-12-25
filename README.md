@@ -74,6 +74,10 @@ Importable n8n workflow: [n8n/official-company-registries-n8n.json](n8n/official
 
 Importable Make blueprint: [make/official-company-registries-make.json](make/official-company-registries-make.json). In the Make Scenario Builder, open the three dots menu, choose Import blueprint, and select this file. It uses the Make HTTP module to call the public paid Apify Actor [xsi/official-company-registries](https://apify.com/xsi/official-company-registries) at `https://api.apify.com/v2/acts/xsi~official-company-registries/run-sync-get-dataset-items` with `maxTotalChargeUsd=1`. Replace `YOUR_APIFY_TOKEN` in the Authorization header with your own Apify API token. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required.
 
+## Activepieces flow
+
+Importable Activepieces flow: [activepieces/official-company-registries-activepieces.json](activepieces/official-company-registries-activepieces.json). In Activepieces, open Automations, choose Import Flow, and select this file. It uses the Activepieces HTTP piece to POST to the public paid Apify Actor [xsi/official-company-registries](https://apify.com/xsi/official-company-registries) at `https://api.apify.com/v2/acts/xsi~official-company-registries/run-sync-get-dataset-items` with `maxTotalChargeUsd=1`. Replace `YOUR_APIFY_TOKEN` in the Authorization header with your own Apify API token. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required.
+
 ## License
 
 MIT
