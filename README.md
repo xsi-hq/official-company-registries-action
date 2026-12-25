@@ -1,5 +1,7 @@
 # Official Company Registries (Apify)
 
+Product page: https://xsi-hq.github.io/paid-apify-catalog/official-company-registries/
+
 GitHub Action that runs the public Apify Actor [xsi/official-company-registries](https://apify.com/xsi/official-company-registries) and writes the dataset rows to results.json. When the Actor returns a markdown field, those texts are also written to companies.md.
 
 The Actor is paid per event on Apify and is billed to the Apify account whose token you provide. No Base USDC wallet is needed.
