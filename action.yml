@@ -1,0 +1,68 @@
+name: Official Company Registries (Apify)
+description: Look up French SIRENE and GLEIF LEI company records with the xsi/official-company-registries Apify Actor.
+author: xsi
+branding:
+  icon: box
+  color: blue
+inputs:
+  apify-token:
+    description: Apify API token of the account that runs and pays for the Actor (pay per event on Apify).
+    required: true
+  queries:
+    description: Identifiers or name searches, one per line. Examples: 130025265, siren:130025265, or name:US:Apple Inc.
+    required: true
+  output-dir:
+    description: Directory where results.json and companies.md are written.
+    required: false
+    default: 'company-registries'
+  enrich-lei:
+    description: If true, attach a LEI when exactly one GLEIF match exists. Schema default is true.
+    required: false
+    default: 'true'
+  max-companies:
+    description: Upper limit of company records processed, from 1 to 5000.
+    required: false
+    default: '100'
+  max-results-per-search:
+    description: Companies returned for one name search, from 1 to 25.
+    required: false
+    default: '5'
+  max-charge-usd:
+    description: Maximum amount in USD the Actor run may charge to the Apify account, at least 0.01. Sent as maxTotalChargeUsd.
+    required: false
+    default: '1'
+  timeout-seconds:
+    description: Maximum time to wait for the Actor run, from 30 to 3600 seconds.
+    required: false
+    default: '600'
+outputs:
+  row-count:
+    description: Number of dataset rows written to results.json.
+    value: ${{ steps.extract.outputs.row-count }}
+  error-count:
+    description: Number of dataset rows that carry an error.
+    value: ${{ steps.extract.outputs.error-count }}
+  results-json:
+    description: Path of results.json.
+    value: ${{ steps.extract.outputs.results-json }}
+  output-dir:
+    description: Directory containing the result files.
+    value: ${{ steps.extract.outputs.output-dir }}
+  markdown-file:
+    description: Path of the Markdown file built from returned markdown fields.
+    value: ${{ steps.extract.outputs.markdown-file }}
+runs:
+  using: composite
+  steps:
+    - id: extract
+      shell: bash
+      env:
+        APIFY_TOKEN: ${{ inputs.apify-token }}
+        INPUT_QUERIES: ${{ inputs.queries }}
+        INPUT_OUTPUT_DIR: ${{ inputs.output-dir }}
+        INPUT_ENRICH_LEI: ${{ inputs.enrich-lei }}
+        INPUT_MAX_COMPANIES: ${{ inputs.max-companies }}
+        INPUT_MAX_RESULTS_PER_SEARCH: ${{ inputs.max-results-per-search }}
+        INPUT_MAX_CHARGE_USD: ${{ inputs.max-charge-usd }}
+        INPUT_TIMEOUT_SECONDS: ${{ inputs.timeout-seconds }}
+      run: node "${{ github.action_path }}/scripts/extract.mjs"

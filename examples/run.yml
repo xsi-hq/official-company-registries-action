@@ -1,0 +1,19 @@
+name: Run Official Company Registries
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: result
+        uses: xsi-hq/official-company-registries-action@v1
+        with:
+          apify-token: ${{ secrets.APIFY_TOKEN }}
+          queries: |
+            130025265
+      - uses: actions/upload-artifact@v4
+        with:
+          name: company-registries
+          path: company-registries
